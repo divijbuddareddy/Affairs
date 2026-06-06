@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affairs | The Social Bar - Kalyani Nagar, Pune</title>
+    <meta name="description" content="Affairs - The Social Bar at Mulik Capital, Kalyani Nagar, Pune. Enjoy craft cocktails, delicious pizzas, live music, and the best open-air vibes. Book a table now!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           AFFAIRS - CORE PREMIUM DESIGN SYSTEM
+           ========================================== */
+        :root {
+            --bg-dark: #080707;
+            --bg-card: #121010;
+            --bg-card-hover: #1c1818;
+            --primary: #d4af37; /* Burnished Gold */
+            --primary-glow: rgba(212, 175, 55, 0.3);
+            --accent: #e63946; /* Crimson Red */
+            --accent-glow: rgba(230, 57, 70, 0.4);
+            --text-main: #fcfbfa; /* Off-White */
+            --text-muted: #9c928b; /* Muted Bronze Sand */
+            --success: #38b000;
+            
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Outfit', sans-serif;
+            
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 32px;
+        }
+        /* Base Resets & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card);
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        /* Heading & Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-body);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        /* Common Layouts & Classes */
+        .glow-text {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+        .crimson-text {
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+        .text-center { text-align: center; }
+        .section-header {
+            margin-bottom: 4rem;
+            padding: 0 1rem;
+        }
+        .section-tagline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            font-weight: 600;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #000;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: #000;
+            border-color: var(--text-main);
+        }
+        .btn-block {
+            width: 100%;
+        }
+        /* Navigation Header */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 6%;
+            background-color: rgba(8, 7, 7, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+            transition: var(--transition-smooth);
+        }
+        .main-header.scrolled {
+            padding: 1rem 6%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+        }
+        .logo a {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .navbar {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.3rem 0;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition-fast);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .mobile-menu-toggle .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: var(--transition-fast);
+        }
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 6% 6rem;
+            background: linear-gradient(rgba(8, 7, 7, 0.65), rgba(8, 7, 7, 0.98)), 
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            position: relative;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 850px;
+            z-index: 2;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background-color: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .hero-floating-info {
+            position: absolute;
+            bottom: -50px;
+            left: 6%;
+            right: 6%;
+            display: flex;
+            gap: 2rem;
+            z-index: 5;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 1.8rem 2.2rem;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            min-width: 320px;
+            transition: var(--transition-smooth);
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+        .info-card i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        .info-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .info-card p, .info-card a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .info-card a:hover {
+            color: var(--text-main);
+        }
+        /* The Vibe Section */
+        .vibe-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 4rem auto 0;
+            align-items: center;
+        }
+        .vibe-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .vibe-images-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .vibe-img-card {
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition-smooth);
+        }
+        .vibe-img-card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+        }
+        .vibe-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .vibe-img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        /* Interactive Menu Section */
+        .menu-section {
+            padding: 12rem 6% 6rem;
+            background-color: #0b0909;
+            position: relative;
+        }
+        .menu-controls {
+            max-width: 1100px;
+            margin: 0 auto 3.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 1.4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 1.1rem 1.2rem 1.1rem 3.2rem;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-md);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .diet-filters {
+            display: flex;
+            gap: 0.8rem;
+        }
+        .diet-btn {
+            padding: 0.8rem 1.4rem;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-md);
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .diet-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .diet-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+        .category-tabs-container {
+            max-width: 1100px;
+            margin: 0 auto 3rem;
+            overflow-x: auto;
+            padding-bottom: 0.8rem;
+        }
+        .category-tabs-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        .category-tabs {
+            display: flex;
+            gap: 0.8rem;
+            width: max-content;
+        }
+        .category-btn {
+            padding: 0.8rem 1.6rem;
+            background-color: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-weight: 500;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+        .category-btn:hover {
+            color: var(--text-main);
+            border-color: var(--primary);
+        }
+        .category-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+        /* Clean Classic Typographic Menu List - No images */
+        .menu-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        .menu-category-section {
+            width: 100%;
+        }
+        .menu-category-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .menu-category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem 4rem;
+        }
+        .menu-item {
+            background-color: transparent;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            padding-bottom: 1.5rem;
+            transition: var(--transition-fast);
+        }
+        .menu-item:hover {
+            border-bottom-color: var(--primary);
+        }
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+        .menu-item-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .menu-item-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .diet-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .diet-dot.veg {
+            background-color: var(--success);
+            box-shadow: 0 0 6px var(--success);
+        }
+        .diet-dot.non-veg {
+            background-color: var(--accent);
+            box-shadow: 0 0 6px var(--accent);
+        }
+        .menu-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+            font-family: var(--font-body);
+        }
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .menu-item-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .menu-item-tag {
+            font-size: 0.62rem;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .menu-item-tag.bestseller {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+            color: var(--primary);
+        }
+        .no-results {
+            grid-column: span 2;
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text-muted);
+        }
+        .no-results i {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+        .menu-disclaimer {
+            max-width: 1100px;
+            margin: 4rem auto 0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        /* Parallax Separator banner showing unique bar photo */
+        .parallax-banner {
+            height: 350px;
+            background: linear-gradient(rgba(8, 7, 7, 0.6), rgba(8, 7, 7, 0.7)), 
+                        url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+        .parallax-content h3 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .parallax-content p {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+        /* Reservation Section */
+        .reservation-section {
+            padding: 8rem 6%;
+            position: relative;
+            background: linear-gradient(rgba(11, 9, 9, 0.95), rgba(8, 7, 7, 0.98));
+        }
+        .reservation-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .reservation-info h2 {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .reservation-info p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+        .amenities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-weight: 500;
+        }
+        .amenity-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .operating-hours-block {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .operating-hours-block i {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+        .operating-hours-block h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.15rem;
+            text-transform: uppercase;
+        }
+        .operating-hours-block p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .form-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: var(--border-radius-lg);
+            padding: 3.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .form-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .form-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .form-row {
+            display: flex;
+            gap: 1.8rem;
+        }
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .form-group input, .form-group select {
+            padding: 1rem 1.2rem;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--border-radius-md);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        /* Success Overlay */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            z-index: 15;
+        }
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .success-wrapper {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .success-icon-box {
+            font-size: 4.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .success-wrapper h3 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .success-wrapper p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        .receipt-card {
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 1.5rem 2rem;
+            border-radius: var(--border-radius-md);
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+        .receipt-card p {
+            margin-bottom: 0.6rem;
+            font-size: 0.92rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .receipt-card p:last-child {
+            margin-bottom: 0;
+        }
+        .receipt-card strong {
+            color: var(--text-muted);
+        }
+        /* Footer & Contacts */
+        .footer-section {
+            background-color: #050404;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 6rem 6% 2.5rem;
+        }
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 4rem;
+        }
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 2rem;
+        }
+        .social-row {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--border-radius-md);
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+        .social-circle:hover {
+            color: #000;
+            background-color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+            transform: translateY(-4px);
+        }
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.7rem;
+        }
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        .contacts-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+        .contacts-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.1rem;
+            font-size: 0.95rem;
+        }
+        .contacts-list li i {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-top: 0.25rem;
+        }
+        .contacts-list li span, .contacts-list li a {
+            color: var(--text-muted);
+        }
+        .contacts-list li a:hover {
+            color: var(--text-main);
+        }
+        .map-box {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1.2rem;
+        }
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .directions-btn:hover {
+            color: var(--text-main);
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        /* Back to top button */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius-md);
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .scroll-top-btn:hover {
+            background-color: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px var(--primary-glow);
+        }
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 35px;
+            width: 50px;
+            height: 50px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 99;
+            transition: var(--transition-smooth);
+        }
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+            color: #fff;
+        }
+        /* Animations */
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            .vibe-showcase {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .reservation-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+            .footer-brand {
+                grid-column: span 2;
+            }
+        }
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 1.2rem 6%;
+            }
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            .navbar {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                transform: translateX(100%);
+                transition: var(--transition-smooth);
+                z-index: 999;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .navbar.active {
+                transform: translateX(0);
+            }
+            .nav-link {
+                font-size: 1.4rem;
+            }
+            .header-cta {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .hero-subtitle {
+                font-size: 1.05rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-floating-info {
+                position: static;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 4rem;
+                padding: 0;
+            }
+            .info-card {
+                min-width: 100%;
+            }
+            .menu-section {
+                padding-top: 6rem;
+            }
+            .menu-category-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .form-card {
+                padding: 2.5rem 1.5rem;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 1.8rem;
+            }
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+            .footer-brand {
+                grid-column: span 1;
+            }
+            .mobile-menu-toggle.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            .mobile-menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .mobile-menu-toggle.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="#home">AFFAIRS <span class="crimson-text">.</span></a>
+        </div>
+        <nav class="navbar">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">The Vibe</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#reservation" class="nav-link">Book A Table</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-cta">
+            <a href="#reservation" class="btn btn-primary btn-sm" style="padding: 0.6rem 1.4rem; font-size: 0.85rem;">Reserve Table</a>
+        </div>
+        <button class="mobile-menu-toggle" id="menuToggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">The Ultimate Social Escape</div>
+            <h1 class="hero-title">Where Flavors Meet <span class="glow-text">Sensations</span></h1>
+            <p class="hero-subtitle">Step into Pune's finest social bar in Kalyani Nagar. Enjoy chef-crafted continental delights, signature cocktails, and unmatched open-air vibes.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-wine-glass"></i> Explore Menu</a>
+                <a href="#reservation" class="btn btn-secondary"><i class="fa-solid fa-calendar-days"></i> Reserve Table</a>
+            </div>
+        </div>
+        
+        <div class="hero-floating-info">
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Kalyani Nagar, Pune</h4>
+                    <p>Mulik Capital Building</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Call Us Directly</h4>
+                    <a href="tel:08090098080">08090098080</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- The Vibe Section -->
+    <section id="about" style="padding: 12rem 6% 6rem; background-color: #080707;">
+        <div class="section-header text-center">
+            <span class="section-tagline">Welcome to Affairs</span>
+            <h2 class="section-title">An Affair of Vibe & <span class="glow-text">Taste</span></h2>
+            <p class="section-desc">More than just a dining spot - Affairs is a premium open-air experience crafted for social connections, great drinks, and amazing memories.</p>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="vibe-showcase">
+            <div class="vibe-text">
+                <h3 style="font-family: var(--font-heading); font-size: 2rem;">A Curated Lounge & Open-Air Space</h3>
+                <p style="color: var(--text-muted); font-size: 1rem;">Whether you are winding down after work or starting a high-energy weekend, we have a space for your mood. Enjoy our open rooftop overlooking Kalyani Nagar, artisan mixology at the island bar, or comfortable indoor booths.</p>
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-cloud-sun" style="color: var(--primary); font-size: 1.5rem;"></i>
+                        <span>Open Air Rooftop Seating</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-music" style="color: var(--primary); font-size: 1.5rem;"></i>
+                        <span>Live Acoustic Music & Late-Night DJ</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-martini-glass-citrus" style="color: var(--primary); font-size: 1.5rem;"></i>
+                        <span>Artisan Spirits & Signature Mocktails</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vibe-images-wrapper">
+                <div class="vibe-img-card">
+                    <img class="vibe-img" src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=400&q=80" alt="Mixology Craft Drink">
+                    <div class="vibe-img-caption">Signature Cocktails</div>
+                </div>
+                <div class="vibe-img-card">
+                    <img class="vibe-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="Wood fired Pizza">
+                    <div class="vibe-img-caption">Stone Baked Pizzas</div>
+                </div>
+                <div class="vibe-img-card">
+                    <img class="vibe-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" alt="Sizzling Steaks">
+                    <div class="vibe-img-caption">Gourmet Starters</div>
+                </div>
+                <div class="vibe-img-card">
+                    <img class="vibe-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80" alt="Artisan Desserts">
+                    <div class="vibe-img-caption">Sweet Desserts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header text-center">
+            <span class="section-tagline">Curated Selection</span>
+            <h2 class="section-title">The Curated <span class="glow-text">Menu</span></h2>
+            <p class="section-desc">Handpicked dishes from Continental, Asian, and North Indian cuisines. Elegantly formatted with classic text layouts.</p>
+            <div class="section-divider"></div>
+        </div>
+        <!-- Filter Controls -->
+        <div class="menu-controls">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="menuSearch" placeholder="Search dish name or category (e.g. Pizza, Soup, Dessert)...">
+            </div>
+            
+            <div class="diet-filters">
+                <button class="diet-btn active" data-diet="all">All</button>
+                <button class="diet-btn" data-diet="veg"><i class="fa-solid fa-leaf" style="color: var(--success)"></i> Veg</button>
+                <button class="diet-btn" data-diet="non-veg"><i class="fa-solid fa-drumstick-bite" style="color: var(--accent)"></i> Non-Veg</button>
+            </div>
+        </div>
+        <!-- Categories Tabs -->
+        <div class="category-tabs-container">
+            <div class="category-tabs" id="categoryTabs">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+        <!-- Classic Menu List Grid - Clean text layout -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- List Items loaded via JS -->
+        </div>
+        <div class="menu-disclaimer">
+            <p>* Prices are exclusive of government taxes and service charges. Inform your server of any dietary allergies.</p>
+        </div>
+    </section>
+    <!-- Parallax Divider displaying craft cocktail -->
+    <div class="parallax-banner">
+        <div class="parallax-content">
+            <h3>Crafted To Perfection</h3>
+            <p>Every cocktail tells a story at Affairs</p>
+        </div>
+    </div>
+    <!-- Reservation Section -->
+    <section id="reservation" class="reservation-section">
+        <div class="reservation-container">
+            <div class="reservation-info">
+                <span class="section-tagline">Make Plans</span>
+                <h2>Book Your <span class="glow-text">Affair</span></h2>
+                <p>Plan your weekend hangout or romantic night. Reserve a table in advance to skip the queue and secure the best spots.</p>
+                
+                <div class="amenities-list">
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>No entry charge for dining reservations</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>SMS confirmation sent instantly</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Choice of open-air balcony or cozy indoor booths</span>
+                    </div>
+                </div>
+                <div class="operating-hours-block">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Operating Hours</h4>
+                        <p>Open Daily: 12:00 PM - 01:30 AM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="form-card">
+                <h3>Reservation Desk</h3>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingName">Your Name</label>
+                            <input type="text" id="bookingName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingPhone">Phone Number</label>
+                            <input type="tel" id="bookingPhone" required placeholder="0987654321">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate">Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Time Slot</label>
+                            <select id="bookingTime" required>
+                                <option value="" disabled selected>Select time slot</option>
+                                <option value="12:30 PM">12:30 PM (Lunch)</option>
+                                <option value="2:00 PM">02:00 PM</option>
+                                <option value="4:00 PM">04:00 PM (Sundowner)</option>
+                                <option value="7:00 PM">07:00 PM (Dinner)</option>
+                                <option value="8:30 PM">08:30 PM</option>
+                                <option value="10:00 PM">10:00 PM (Late Night)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingGuests">Guests</label>
+                            <select id="bookingGuests" required>
+                                <option value="2">2 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="8+">8+ Guests (Celebration)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seatingPreference">Seating Area</label>
+                            <select id="seatingPreference">
+                                <option value="no-preference">No Preference</option>
+                                <option value="rooftop">Open-Air Rooftop Area</option>
+                                <option value="indoor">Cozy Indoors (Bar Side)</option>
+                                <option value="vip">VIP lounge section</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Confirm Booking <i class="fa-solid fa-arrow-right-long"></i></button>
+                </form>
+                <!-- Success Overlay -->
+                <div class="success-overlay" id="successOverlay">
+                    <div class="success-wrapper">
+                        <div class="success-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+                        <h3>Table Confirmed!</h3>
+                        <p>We look forward to hosting you at Affairs. Your confirmation detail:</p>
+                        <div class="receipt-card">
+                            <p><strong>Reservation ID:</strong> <span id="summaryId">#AF-7832</span></p>
+                            <p><strong>Date & Time:</strong> <span id="summaryDateTime">Today, 8:30 PM</span></p>
+                            <p><strong>Guests:</strong> <span id="summaryGuests">4 Guests</span></p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="resetBookingBtn">Book Another Table</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer & Contact Section -->
+    <footer id="contact" class="footer-section">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h3>AFFAIRS <span class="crimson-text">.</span></h3>
+                <p>Pune's premium social bar and dining rooftop lounge. Designed for the perfect dining, cocktails, and night-life vibes in Kalyani Nagar.</p>
+                <div class="social-row">
+                    <a href="#" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Details</h4>
+                <ul class="contacts-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Mulik Capital, Kalyani Nagar, Pune, Maharashtra 411014</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:08090098080">08090098080</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:events@affairspune.com">events@affairspune.com</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Find Our Venue</h4>
+                <div class="map-box">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.380486008678!2d73.90150937581534!3d18.556885368305086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c13e51cdb1bb%3A0xe6bf4b260d843477!2sMulik%20Capital!5e0!3m2!1sen!2sin!4v1717648933000!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="160" 
+                        style="border:0; border-radius: 8px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/tZ5Wp4Kk5yQeMdxw8" target="_blank" class="directions-btn">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Get Google Directions
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Affairs - The Social Bar. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Scroll to top -->
+    <a href="#home" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918090098080" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <!-- Embedded Scripts -->
+    <script>
+        // --- Affairs Menu Dataset ---
+        const MENU_DATA = [
+            // SOUPS & SALADS
+            { id: 1, name: "Veg Manchow Soup", category: "soups-salads", price: 180, desc: "A spicy, thick Indo-Chinese soup served with crispy noodles on top.", diet: "veg", tags: ["Hot"] },
+            { id: 2, name: "Chicken Manchow Soup", category: "soups-salads", price: 210, desc: "Hearty chicken and vegetable soup seasoned with soy and garlic, topped with fried noodles.", diet: "non-veg", tags: ["Classic"] },
+            { id: 3, name: "Classic Caesar Salad (Veg)", category: "soups-salads", price: 230, desc: "Crispy romaine hearts, tossed with creamy Caesar dressing, garlic croutons, and shaved parmesan.", diet: "veg", tags: ["Healthy"] },
+            { id: 4, name: "Grilled Chicken Caesar Salad", category: "soups-salads", price: 280, desc: "Traditional Caesar salad topped with grilled seasoned chicken strips and parmesan shreds.", diet: "non-veg", tags: [] },
+            { id: 23, name: "Roasted Beetroot & Goat Cheese Salad", category: "soups-salads", price: 290, desc: "Baby spinach, roasted beets, caramelized walnuts, soft goat cheese with balsamic drizzle.", diet: "veg", tags: ["Healthy", "Chef Special"] },
+            { id: 24, name: "Clear Lemon Coriander Chicken Soup", category: "soups-salads", price: 190, desc: "Light and refreshing chicken broth with fresh coriander leaves and key lime squeeze.", diet: "non-veg", tags: ["Light"] },
+            // BAR BITES & STARTERS
+            { id: 5, name: "Crispy Chicken Lollipop", category: "starters", price: 340, desc: "Classic drums of heaven marinated in spicy Indian masala, fried golden, served with spicy Schezwan chutney.", diet: "non-veg", tags: ["Bestseller"] },
+            { id: 6, name: "Veg Loaded Nachos", category: "starters", price: 260, desc: "Crispy tortilla chips smothered in melted warm cheese sauce, refried beans, sour cream, guacamole, and salsa.", diet: "veg", tags: ["Bestseller", "Crunchy"] },
+            { id: 7, name: "Peri Peri Paneer Tikka", category: "starters", price: 310, desc: "Juicy cottage cheese cubes marinated in home-made hot peri-peri spices, roasted to perfection in clay tandoor.", diet: "veg", tags: ["Spicy"] },
+            { id: 8, name: "Tandoori Chicken Wings", category: "starters", price: 330, desc: "Spiced chicken wings clay-roasted with yogurt, lemon juice, and red chili marinades.", diet: "non-veg", tags: [] },
+            { id: 9, name: "Salt & Pepper Onion Rings", category: "starters", price: 220, desc: "Crispy beer-battered onion rings tossed with toasted sea salt and cracked white pepper.", diet: "veg", tags: [] },
+            { id: 10, name: "Golden Crispy French Fries", category: "starters", price: 190, desc: "Perfectly salted straight-cut golden fries, served alongside spicy garlic dip.", diet: "veg", tags: [] },
+            { id: 25, name: "Affairs Mezze Platter", category: "starters", price: 380, desc: "Hummus, Tzatziki, pita bread, falafel bullets, and pickled olives.", diet: "veg", tags: ["Chef Special", "Sharing"] },
+            { id: 26, name: "Crispy Chili Garlic Prawns", category: "starters", price: 420, desc: "Pan-seared tiger prawns tossed with dynamic garlic greens, bird's eye chili, and light soy.", diet: "non-veg", tags: ["Spicy", "Premium"] },
+            // PIZZAS & MAINS
+            { id: 11, name: "Paneer Tikka Pizza", category: "pizzas-mains", price: 390, desc: "Stone-baked thin crust pizza topped with spicy paneer tikka chunks, sliced capsicum, onions, and loaded mozzarella.", diet: "veg", tags: ["Bestseller", "Chef Special"] },
+            { id: 12, name: "Chicken Tikka Pizza", category: "pizzas-mains", price: 440, desc: "House special pizza topped with smoky tandoori chicken tikka pieces, green chilies, coriander leaves, and cheese.", diet: "non-veg", tags: ["Bestseller"] },
+            { id: 13, name: "Alfredo Cream Pasta (Veg)", category: "pizzas-mains", price: 350, desc: "Rich and buttery parmesan cream sauce cooked with broccoli and bell peppers. Choice of Penne.", diet: "veg", tags: [] },
+            { id: 14, name: "Alfredo Cream Pasta (Chicken)", category: "pizzas-mains", price: 395, desc: "Creamy white garlic sauce penne tossed with seasoned sliced grilled chicken breast.", diet: "non-veg", tags: [] },
+            { id: 15, name: "Butter Chicken & Butter Naan", category: "pizzas-mains", price: 420, desc: "Traditional boneless tandoori chicken simmered in rich creamy tomato and cashew butter gravy, served with 2 Naan.", diet: "non-veg", tags: ["Classic"] },
+            { id: 16, name: "Dal Makhani & Jeera Rice", category: "pizzas-mains", price: 340, desc: "Slow-cooked black lentils in rich butter cream base, paired with cumin scented basmati rice.", diet: "veg", tags: [] },
+            { id: 27, name: "Wild Mushroom Risotto", category: "pizzas-mains", price: 390, desc: "Creamy Arborio rice slow-stirred with earthy wild porcini, white button mushrooms, truffle oil, and parmesan shavings.", diet: "veg", tags: ["Gourmet"] },
+            { id: 28, name: "Grilled Salmon Steak", category: "pizzas-mains", price: 650, desc: "Atlantic salmon steak served with garlic mashed potatoes, buttered asparagus, and lemon caper emulsion.", diet: "non-veg", tags: ["Premium"] },
+            // DESSERTS
+            { id: 17, name: "Classic Blueberry Cheesecake", category: "desserts", price: 240, desc: "Velvety smooth baked cream cheese filling on a crumbly crust, topped with rich sweet blueberry compote.", diet: "veg", tags: ["Bestseller"] },
+            { id: 18, name: "Sizzling Chocolate Brownie", category: "desserts", price: 210, desc: "Decadent chocolate walnut brownie on a hot sizzling pan, served with vanilla ice cream and hot fudge.", diet: "veg", tags: ["Bestseller"] },
+            { id: 19, name: "Mango Pannacotta (Seasonal)", category: "desserts", price: 190, desc: "Delicate Italian vanilla cream pudding topped with fresh Alphonso mango pulp coulis.", diet: "veg", tags: ["Seasonal"] },
+            { id: 29, name: "Classic Venetian Tiramisu", category: "desserts", price: 260, desc: "Layers of espresso-soaked ladyfingers and velvety mascarpone cream, dusted with dark cocoa powder.", diet: "veg", tags: ["Classic"] },
+            // SIGNATURE DRINKS
+            { id: 20, name: "The Affairs Elixir (Signature)", category: "drinks", price: 290, desc: "Our secret recipe of sweet peach syrup, fresh orange wedges, elderflower, and bubbling soda.", diet: "veg", tags: ["Signature"] },
+            { id: 21, name: "Kalyani Nagar Cooler", category: "drinks", price: 180, desc: "Refreshing mocktail with cucumber juice, mint, fresh lime, and ginger-ale.", diet: "veg", tags: ["Healthy"] },
+            { id: 22, name: "Fresh Mint Mojito", category: "drinks", price: 190, desc: "Classic fresh mojito with muddled mint leaves, lime chunks, sugar syrup, and sparkling soda.", diet: "veg", tags: [] },
+            { id: 30, name: "Smoked Rosemary Old Fashioned", category: "drinks", price: 350, desc: "Craft cocktail with signature oak-smoked rosemary syrup, bitters, and orange peel oils.", diet: "veg", tags: ["Craft"] },
+            { id: 31, name: "Hibiscus Gin Fizz", category: "drinks", price: 320, desc: "Premium gin alternative mocktail infused with dried hibiscus petals, tonic water, and lemon juice.", diet: "veg", tags: ["Floral"] }
+        ];
+        // --- Menu Categories ---
+        const CATEGORIES = [
+            { id: "all", name: "🔥 Everything" },
+            { id: "starters", name: "🍢 Bites & Starters" },
+            { id: "pizzas-mains", name: "🍝 Pizzas & Mains" },
+            { id: "soups-salads", name: "🥗 Soups & Salads" },
+            { id: "desserts", name: "🍰 Desserts" },
+            { id: "drinks", name: "🍹 Signature Drinks" }
+        ];
+        // --- Filter States ---
+        let currentCategory = "all";
+        let currentDietFilter = "all";
+        let currentSearchQuery = "";
+        // --- Init ---
+        document.addEventListener("DOMContentLoaded", () => {
+            initHeaderScroll();
+            initMobileMenu();
+            renderCategories();
+            renderMenuItems();
+            initFilters();
+            initBookingForm();
+            initScrollTop();
+        });
+        // 1. Header background transparency logic
+        function initHeaderScroll() {
+            const header = document.querySelector(".main-header");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 40) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            });
+        }
+        // 2. Mobile navbar menu controls
+        function initMobileMenu() {
+            const toggle = document.getElementById("menuToggle");
+            const navbar = document.querySelector(".navbar");
+            
+            if (toggle && navbar) {
+                toggle.addEventListener("click", () => {
+                    toggle.classList.toggle("active");
+                    navbar.classList.toggle("active");
+                });
+                
+                document.querySelectorAll(".nav-link").forEach(link => {
+                    link.addEventListener("click", () => {
+                        toggle.classList.remove("active");
+                        navbar.classList.remove("active");
+                        
+                        document.querySelectorAll(".nav-link").forEach(n => n.classList.remove("active"));
+                        link.classList.add("active");
+                    });
+                });
+            }
+        }
+        // 3. Category tabs populator
+        function renderCategories() {
+            const container = document.getElementById("categoryTabs");
+            if (!container) return;
+            
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button class="category-btn ${cat.id === currentCategory ? 'active' : ''}" data-category="${cat.id}">
+                    ${cat.name}
+                </button>
+            `).join("");
+            
+            container.querySelectorAll(".category-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    container.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentCategory = btn.getAttribute("data-category");
+                    renderMenuItems();
+                });
+            });
+        }
+        // 4. Menu Rendering (Typographic list - No individual food item images)
+        function renderMenuItems() {
+            const menuGrid = document.getElementById("menuGrid");
+            if (!menuGrid) return;
+            // Apply filter constraints
+            const filteredItems = MENU_DATA.filter(item => {
+                const matchesCategory = currentCategory === "all" || item.category === currentCategory;
+                const matchesDiet = currentDietFilter === "all" || item.diet === currentDietFilter;
+                const matchesSearch = item.name.toLowerCase().includes(currentSearchQuery.toLowerCase()) || 
+                                     item.desc.toLowerCase().includes(currentSearchQuery.toLowerCase());
+                                     
+                return matchesCategory && matchesDiet && matchesSearch;
+            });
+            // Zero State
+            if (filteredItems.length === 0) {
+                menuGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fa-solid fa-receipt"></i>
+                        <h3>No matches found</h3>
+                        <p>Try resetting the search terms or category filters.</p>
+                    </div>
+                `;
+                return;
+            }
+            // Render by Grouped Categories
+            const categoriesToRender = CATEGORIES.filter(cat => cat.id !== "all");
+            let htmlContent = "";
+            categoriesToRender.forEach(cat => {
+                // If a specific category tab is active, only render that one
+                if (currentCategory !== "all" && cat.id !== currentCategory) {
+                    return;
+                }
+                const catItems = filteredItems.filter(item => item.category === cat.id);
+                if (catItems.length > 0) {
+                    htmlContent += `
+                        <div class="menu-category-section">
+                            <h3 class="menu-category-title">
+                                ${cat.name}
+                            </h3>
+                            <div class="menu-category-grid">
+                                ${catItems.map(item => `
+                                    <div class="menu-item">
+                                        <div class="menu-item-header">
+                                            <div class="menu-item-title-wrapper">
+                                                <span class="diet-dot ${item.diet}"></span>
+                                                <span class="menu-item-title">${item.name}</span>
+                                            </div>
+                                            <span class="menu-item-price">₹${item.price}</span>
+                                        </div>
+                                        <p class="menu-item-desc">${item.desc}</p>
+                                        <div class="menu-item-tags">
+                                            ${item.tags.map(tag => `
+                                                <span class="menu-item-tag ${tag.toLowerCase() === 'bestseller' ? 'bestseller' : ''}">${tag}</span>
+                                            `).join("")}
+                                        </div>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            menuGrid.innerHTML = htmlContent;
+        }
+        // 5. Input filters search & veg-only tags
+        function initFilters() {
+            const search = document.getElementById("menuSearch");
+            const dietBtns = document.querySelectorAll(".diet-btn");
+            
+            if (search) {
+                search.addEventListener("input", (e) => {
+                    currentSearchQuery = e.target.value;
+                    renderMenuItems();
+                });
+            }
+            
+            dietBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    dietBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentDietFilter = btn.getAttribute("data-diet");
+                    renderMenuItems();
+                });
+            });
+        }
+        // 6. Booking visual response
+        function initBookingForm() {
+            const form = document.getElementById("bookingForm");
+            const overlay = document.getElementById("successOverlay");
+            const reset = document.getElementById("resetBookingBtn");
+            const dateInput = document.getElementById("bookingDate");
+            
+            if (dateInput) {
+                const today = new Date().toISOString().split("T")[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+            
+            if (form && overlay) {
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById("bookingName").value;
+                    const date = document.getElementById("bookingDate").value;
+                    const time = document.getElementById("bookingTime").value;
+                    const guests = document.getElementById("bookingGuests").value;
+                    
+                    const resId = "#AF-" + Math.floor(1000 + Math.random() * 9000);
+                    
+                    document.getElementById("summaryId").innerText = resId;
+                    document.getElementById("summaryDateTime").innerText = `${date} at ${time}`;
+                    document.getElementById("summaryGuests").innerText = `${guests} Guests`;
+                    
+                    overlay.classList.add("active");
+                    
+                    // Local Storage Mock save
+                    const booking = { id: resId, name, date, time, guests, stamp: new Date().toISOString() };
+                    let current = JSON.parse(localStorage.getItem("affairs_reservations") || "[]");
+                    current.push(booking);
+                    localStorage.setItem("affairs_reservations", JSON.stringify(current));
+                });
+            }
+            
+            if (reset && overlay && form) {
+                reset.addEventListener("click", () => {
+                    overlay.classList.remove("active");
+                    form.reset();
+                    if (dateInput) {
+                        dateInput.value = new Date().toISOString().split("T")[0];
+                    }
+                });
+            }
+        }
+        // 7. Back to top button visibility scroll trigger
+        function initScrollTop() {
+            const btn = document.getElementById("scrollTopBtn");
+            if (!btn) return;
+            
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 400) {
+                    btn.classList.add("visible");
+                } else {
+                    btn.classList.remove("visible");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
